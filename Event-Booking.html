@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="monthakan thepsit">
+    <link rel="stylesheet" href="/CSS/Event-style.css">
+    <title>Event Booking</title>
+</head>
+<body>
+    <form id="bookingForm" style="max-width:400px;margin:auto;">
+        <h2>ฟอร์มจองตั๋วกิจกรรม</h2>
+        <div>
+            <label for="fullname">ชื่อ-นามสกุล:</label>
+            <input type="text" id="fullname" name="fullname" required>
+            <div id="fullnameError" style="color:red;font-size:small;"></div>
+        </div>
+        <div>
+            <label for="phone">เบอร์โทรศัพท์:</label>
+            <input type="text" id="phone" name="phone" maxlength="10" required>
+            <div id="phoneError" style="color:red;font-size:small;"></div>
+        </div>
+        <div>
+            <label for="ticketType">ประเภทตั๋ว:</label>
+            <select id="ticketType" name="ticketType" required>
+                <option value="ปกติ">ปกติ</option>
+                <option value="VIP">VIP</option>
+                <option value="Premium">Premium</option>
+            </select>
+        </div>
+        <div>
+            <label for="ticketCount">จำนวนตั๋ว:</label>
+            <input type="number" id="ticketCount" name="ticketCount" min="1" max="5" required>
+            <div id="ticketCountError" style="color:red;font-size:small;"></div>
+        </div>
+        <button type="submit">จองตั๋ว</button>
+    </form>
+
+    <!-- Modal -->
+    <div id="successModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;">
+        <div style="background:#ffffff;padding:2em;border-radius:8px;text-align:center;">
+            <span id="successMessage"></span>
+            <br><br>
+            <button onclick="document.getElementById('successModal').style.display='none'">ปิด</button>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let valid = true;
+
+        // Clear errors
+        document.getElementById('fullnameError').textContent = '';
+        document.getElementById('phoneError').textContent = '';
+        document.getElementById('ticketCountError').textContent = '';
+
+        // Fullname validation: at least 2 words
+        const fullname = document.getElementById('fullname').value.trim();
+        if (fullname.split(/\s+/).length < 2) {
+            document.getElementById('fullnameError').textContent = 'กรุณากรอกชื่อ-นามสกุลอย่างน้อย 2 คำ';
+            valid = false;
+        }
+
+        // Phone validation: 10 digits, starts with 0
+        const phone = document.getElementById('phone').value.trim();
+        if (!/^0\d{9}$/.test(phone)) {
+            document.getElementById('phoneError').textContent = 'กรุณากรอกเบอร์โทรศัพท์ 10 หลักขึ้นต้นด้วย 0';
+            valid = false;
+        }
+
+        // Ticket type and count validation
+        const ticketType = document.getElementById('ticketType').value;
+        const ticketCount = parseInt(document.getElementById('ticketCount').value, 10);
+
+        if (isNaN(ticketCount) || ticketCount < 1 || ticketCount > 5) {
+            document.getElementById('ticketCountError').textContent = 'จำนวนตั๋วต้องอยู่ระหว่าง 1 ถึง 5';
+            valid = false;
+        } else if ((ticketType === 'VIP' || ticketType === 'Premium') && ticketCount > 2) {
+            document.getElementById('ticketCountError').textContent = 'VIP หรือ Premium จองได้ไม่เกิน 2 ใบ';
+            valid = false;
+        }
+
+        if (valid) {
+            document.getElementById('successMessage').textContent =
+                `จองตั๋วสำเร็จ จำนวน: ${ticketCount} ประเภท: ${ticketType}`;
+            document.getElementById('successModal').style.display = 'flex';
+            document.getElementById('bookingForm').reset();
+        }
+    });
+    </script>
+</body>
+</html>

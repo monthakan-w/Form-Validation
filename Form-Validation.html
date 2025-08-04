@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="monthakan thepsit" />
+  <title>คำร้องขอโอนย้ายสาขาวิชา</title>
+  <link rel="stylesheet" href="/CSS/Form-style.css" />
+</head>
+<body>
+  <form id="transferForm">
+    <h2>คำร้องขอโอนย้ายสาขาวิชา</h2>
+
+    <div class="form-group">
+      <label>ชื่อ-นามสกุล:</label>
+      <input type="text" id="fullname" required />
+      <div class="error" id="fullnameError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>รหัสนักศึกษา:</label>
+      <input type="text" id="studentID" maxlength="10" pattern="\\d{10}" required />
+      <div class="error" id="studentIDError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>เบอร์โทรศัพท์:</label>
+      <input type="tel" id="phone" pattern="\\d{10}" required />
+      <div class="error" id="phoneError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>หลักสูตร:</label>
+      <select id="program" required>
+        <option value="">-- กรุณาเลือก --</option>
+        <option value="2ปี">4 ปีเทียบเข้าเรียน (2ปี)</option>
+        <option value="4ปี">หลักสูตร 4 ปี</option>
+      </select>
+      <div class="error" id="programError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>สาขาวิชาเดิม:</label>
+      <input type="text" id="oldMajor" required />
+      <div class="error" id="oldMajorError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>สาขาวิชาใหม่ที่ต้องการโอนย้าย:</label>
+      <input type="text" id="newMajor" required />
+      <div class="error" id="newMajorError"></div>
+    </div>
+
+    <button type="submit">ส่งคำร้อง</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("transferForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Clear previous errors
+      document.querySelectorAll(".error").forEach(el => el.textContent = '');
+
+      let valid = true;
+
+      // Fullname
+      const fullname = document.getElementById("fullname");
+      if (!fullname.value.trim()) {
+        document.getElementById("fullnameError").textContent = "กรุณากรอกชื่อ-นามสกุล";
+        valid = false;
+      }
+
+      // Student ID
+      const studentID = document.getElementById("studentID");
+      if (!/^\d{10}$/.test(studentID.value)) {
+        document.getElementById("studentIDError").textContent = "กรุณากรอกรหัสนักศึกษา 10 หลัก";
+        valid = false;
+      }
+
+      // Phone
+      const phone = document.getElementById("phone");
+      if (!/^\d{10}$/.test(phone.value)) {
+        document.getElementById("phoneError").textContent = "กรุณากรอกเบอร์โทร 10 หลัก";
+        valid = false;
+      }
+
+      // Program
+      const program = document.getElementById("program");
+      if (!program.value) {
+        document.getElementById("programError").textContent = "กรุณาเลือกหลักสูตร";
+        valid = false;
+      }
+
+      // Old Major
+      const oldMajor = document.getElementById("oldMajor");
+      if (!oldMajor.value.trim()) {
+        document.getElementById("oldMajorError").textContent = "กรุณากรอกสาขาวิชาเดิม";
+        valid = false;
+      }
+
+      // New Major
+      const newMajor = document.getElementById("newMajor");
+      if (!newMajor.value.trim()) {
+        document.getElementById("newMajorError").textContent = "กรุณากรอกสาขาวิชาใหม่";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("ส่งคำร้องเรียบร้อยแล้ว");
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
