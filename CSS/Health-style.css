@@ -80,6 +80,25 @@ button[type="submit"]:hover {
     background-color: #005fa3;
 }
 
+.goto-page2 {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #007bff; /* สีน้ำเงิน */
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease;
+  z-index: 1000;
+}
+
+.goto-page2:hover {
+  background-color: #0056b3; /* สีน้ำเงินเข้มเวลาชี้ */
+}
+
 /* Modal */
 #resultModal {
     display: none;
